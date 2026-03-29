@@ -1,0 +1,394 @@
+body {
+  margin: 0;
+  font-family: monospace;
+  background: #0f0f0f;
+color: #ffffff;
+  cursor: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.logo {
+  position: relative;
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+  font-weight: bold;
+  color: #00f7ff;
+
+  border-radius: 50%;
+  cursor:none;
+
+  text-shadow: 0 0 10px #00f7ff;
+}
+
+.cta-line {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: #00ffcc;
+  opacity: 0.9;
+}
+
+
+.hire-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+.hire-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 
+    0 0 10px #22c55e,
+    0 0 25px #38bdf8,
+    0 0 40px rgba(56, 189, 248, 0.7);
+    cursor:none;
+}
+
+@media (max-width: 768px) {
+  .hire-btn {
+    width: 80%;
+    text-align: center;
+  }
+}
+
+
+nav a {
+  margin: 0 10px;
+  color: #00ffcc;
+  text-decoration: none;
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#hero {
+  font-size: 1.5rem;
+}
+
+#skills {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.skills-container {
+  display: grid;
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+
+.skill-card img {
+  width: 70px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+
+
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+  border: 1px solid #00f7ff;
+  cursor:none;
+}
+
+.skill-card:hover img {
+  transform: rotate(10deg) scale(1.1);
+  cursor:none;
+}
+
+
+
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: #00ffcc;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  transition: transform 0.1s ease;
+}
+
+.cursor-trail {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #00ffcc;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 998;
+  transition: all 0.2s ease;
+  opacity: 0.5;
+}
+
+.name {
+ font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip:text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+}
+
+.name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  border-radius: 5px;
+}
+
+
+#contact {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.contact-container {
+  display: grid;
+  gap: 60px;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+
+  max-width: 800px;
+  margin: auto;
+  margin-bottom:100px;
+}
+
+
+.contact-icon {
+  position: relative;
+  text-decoration: none;
+  cursor:none;
+}
+
+.contact-icon img {
+  width: 60px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+
+.contact-icon:hover img {
+  transform: scale(1.2) rotate(5deg);
+  filter: drop-shadow(0 0 10px #00f7ff);
+}
+
+.contact-icon span {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  font-size: 14px;
+  color: white;
+  transition: 0.3s;
+}
+
+
+.contact-icon:hover span {
+  opacity: 1;
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: black;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+
+  clip-path: polygon(
+    50% 0%, 
+    61% 35%, 
+    98% 35%, 
+    68% 57%, 
+    79% 91%, 
+    50% 70%, 
+    21% 91%, 
+    32% 57%, 
+    2% 35%, 
+    39% 35%
+  );
+
+  opacity: 0;
+  animation: twinkle linear infinite;
+}
+
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+
+.skill-card,
+.contact-card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 247, 255, 0.3);
+  backdrop-filter: blur(8px);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+
+.skill-card:hover,
+.contact-card:hover {
+  box-shadow:
+    0 0 10px #00f7ff,
+    0 0 30px #00f7ff,
+    0 0 60px rgba(0, 247, 255, 0.5);
+}
+
+.contact-note {
+  font-size: 1rem;       
+  color: #333;           
+  background: #f9f9f9;   
+  border-left: 4px solid #ff6b6b;
+  padding: 10px 14px;    
+  border-radius: 6px;
+  display: block;
+  clear: both;
+  margin-top: 20px;
+  line-height: 1.5;      
+}
+
+
+
+@media (max-width: 1024px) {
+  .skills-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 14px;
+  }
+
+  #hero {
+    font-size: 1.2rem;
+    padding: 40px 15px;
+  }
+
+  .name {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .skills-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .skill-card {
+    padding: 20px;
+  }
+
+  .skill-card img {
+    width: 50px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-icon img {
+    width: 50px;
+  }
+
+  .cursor,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+
+
+@media (max-width: 480px) {
+
+  .name {
+    font-size: 1.6rem;
+  }
+
+  #hero p {
+    font-size: 0.9rem;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+}
